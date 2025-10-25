@@ -1,0 +1,28 @@
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.buttonContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-small);
+  justify-content: space-between;
+}
+
+.inputContainer {
+  display: flex;
+  justify-content: flex-end;
+  width: 50%;
+
+  :global {
+    .ant-input-group-addon {
+      background-color: var(--color-body-background, #fff);
+    }
+
+    .ant-input-group-wrapper {
+      width: 25vw;
+    }
+  }
+}

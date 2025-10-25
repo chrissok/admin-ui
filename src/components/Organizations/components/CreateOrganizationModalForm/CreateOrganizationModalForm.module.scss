@@ -1,0 +1,95 @@
+.generalData {
+  display: flex;
+  flex-direction: column;
+  margin-right: var(--spacing-base);
+
+  .row {
+    display: flex;
+    flex-direction: row;
+
+    .input {
+      font-size: var(--font-size-h4);
+      justify-self: end;
+    }
+  }
+}
+
+.header {
+  color: var(--color-primary);
+  margin: var(--spacing-small) 0;
+}
+
+.item,
+.itemPayingCustomer {
+  width: 100%;
+
+  :global {
+    .ant-form-item-label {
+      font-size: var(--font-size-h4);
+      margin-right: var(--spacing-small);
+      text-align: left;
+    }
+
+    .ant-form-item-explain-error {
+      width: 150px;
+    }
+
+    .ant-input-number {
+      width: 100%;
+    }
+  }
+}
+
+.item {
+  :global {
+    .ant-form-item-label {
+      width: 80px;
+    }
+  }
+}
+
+.itemPayingCustomer {
+  :global {
+    .ant-form-item-label {
+      width: fit-content;
+    }
+  }
+}
+
+.buttonContainer {
+  gap: var(--spacing-small);
+  justify-content: flex-end;
+
+  .save {
+    float: right;
+    margin-left: var(--spacing-small);
+    margin-top: var(--spacing-large);
+    place-self: end end;
+
+    button {
+      width: 200px;
+    }
+  }
+}
+
+.headquarterLocation {
+  background-color: var(--color-mono-pale-light);
+  border-radius: 6px;
+  padding: var(--spacing-base);
+}
+
+.flex-wrapper {
+  column-gap: var(--spacing-xsmall);
+  display: flex;
+  justify-content: space-between;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+}
+
+.table-subtitle {
+  font-size: var(--font-size-base);
+  margin-bottom: var(--spacing-base);
+}

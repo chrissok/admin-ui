@@ -1,0 +1,43 @@
+.wrap {
+  margin-top: var(--spacing-base);
+  width: 70%;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--spacing-base);
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+}
+
+.input {
+  font-size: var(--font-size-h4);
+}
+
+.item {
+  width: 60%;
+
+  :global {
+    .ant-form-item-label {
+      font-size: var(--font-size-h4);
+      text-align: left;
+      width: 150px;
+    }
+  }
+}
+
+.save {
+  float: right;
+  margin-top: var(--spacing-large);
+}
+
+.buttonContainer {
+  gap: var(--spacing-small);
+  justify-content: flex-end;
+  width: 50%;
+}

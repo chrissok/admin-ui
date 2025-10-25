@@ -1,0 +1,12 @@
+.tableWrapper {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--spacing-small);
+
+  .total-count {
+    align-self: flex-end;
+    color: var(--table-color-text, rgba(0, 0, 0, 88%));
+    font-size: var(--font-size-base);
+    margin-bottom: var(--spacing-xsmall);
+  }
+}

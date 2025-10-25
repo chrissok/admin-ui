@@ -1,0 +1,87 @@
+parameters:
+  - name: env
+    type: string
+  - name: condition
+    type: string
+
+stages:
+  - stage: ${{ parameters.env }}_build
+    displayName: Build ${{ parameters.env }}
+    dependsOn: test
+    condition: ${{ parameters.condition }}
+    jobs:
+      - job: ${{ parameters.env }}_build
+        displayName: Build
+        pool:
+          vmImage: $(agent)
+        variables:
+          tag: ${{ parameters.env }}-$(Build.BuildId)
+        steps:
+          - task: npmAuthenticate@0
+            displayName: Authenticate to NPM registry
+            inputs:
+              workingFile: .npmrc
+
+          - script: mv next.config.ci.js next.config.js
+            displayName: Use pipeline next.config.js
+
+          - task: Cache@2
+            displayName: Cache npm packages
+            inputs:
+              key: 'npm | "$(Agent.OS)" | package-lock.json'
+              restoreKeys: |
+                npm | "$(Agent.OS)"
+              path: $(NPM_CACHE_PATH)
+
+          - script: npm ci $NPM_CACHE_PATH --prefer-offline
+            displayName: Install dependencies
+
+          - task: AzureKeyVault@2
+            displayName: Download secrets
+            inputs:
+              azureSubscription: $(azureSubscription)
+              keyVaultName: ${{ format('kv-sw-{0}', parameters.env) }}
+              secretsFilter: |
+                ApiUrl,
+                AdminPortalBaseUrl,
+                Okta--AdminAppClientId,
+                Okta--AuthorizationServerIssuerUri,
+                Okta--AdminRedirectUri
+
+          - task: qetza.replacetokens.replacetokens-task.replacetokens@3
+            displayName: Replace tokens in envconfig.json
+            inputs:
+              targetFiles: .env.pipeline.template => .env.production
+              tokenPrefix: '$('
+              tokenSuffix: ')'
+              defaultValue: ''
+
+          # - script: mkdir -p $NEXT_CACHE_PATH
+          #   displayName: Create next cache dir if it doesn't exist
+          #
+          # - task: Cache@2
+          #   displayName: Cache build
+          #   inputs:
+          #     key: next | $(Agent.OS) | package-lock.json
+          #     path: $(NEXT_CACHE_PATH)
+
+          - script: npm run build
+            displayName: Build package
+            env:
+              NODE_ENV: production
+
+          - task: Docker@2
+            displayName: Tag and build Docker image
+            inputs:
+              containerRegistry: SmartwyreDockerRegistryServiceConnection
+              repository: $(imageName)
+              command: build
+              tags: $(tag)
+
+          - task: Docker@2
+            displayName: Push image to ACR
+            inputs:
+              containerRegistry: SmartwyreDockerRegistryServiceConnection
+              repository: $(imageName)
+              command: push
+              tags: $(tag)

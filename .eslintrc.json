@@ -1,0 +1,171 @@
+{
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": { "sourceType": "module" },
+  "plugins": ["@typescript-eslint", "testing-library", "no-only-tests", "sonarjs"],
+  "extends": [
+    "next/core-web-vitals",
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:testing-library/react",
+    "airbnb",
+    "airbnb/hooks",
+    "plugin:sonarjs/recommended"
+  ],
+  "globals": {
+    "React": true,
+    "JSX": true
+  },
+  "env": {
+    "browser": true,
+    "es6": true,
+    "jest": true
+  },
+  "rules": {
+    "import/no-extraneous-dependencies": [
+      "off",
+      {
+        "devDependencies": [
+          "**/*.test.tsx",
+          "**/*.test.ts",
+          "scripts/*",
+          "__mocks__/**/*",
+          "test/setupTests.js"
+        ]
+      }
+    ],
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "smartwyre-npm-ui-components",
+            "message": "Please import from smartwyre-npm-ui-components/lib instead"
+          },
+          {
+            "name": "antd",
+            "message": "Please import from antd/lib instead"
+          },
+          {
+            "name": "antd/lib",
+            "message": "Please import from antd/lib instead"
+          },
+          {
+            "name": "@ant-design/icons",
+            "message": "Please import the icon directly from @ant-design/icons/* instead"
+          },
+          {
+            "name": "lodash",
+            "message": "Please import the icon directly from lodash/* instead"
+          }
+        ],
+        "patterns": [
+          "!smartwyre-npm-ui-components/lib/*",
+          "!antd/lib/*",
+          "!@ant-design/icons/*",
+          "!lodash/*"
+        ]
+      }
+    ],
+    "no-promise-executor-return": "off",
+    // Rules below are ignored for a reason
+    "no-use-before-define": "off",
+    "import/no-unresolved": "off",
+    "import/extensions": "off",
+    "react/jsx-filename-extension": [2, { "extensions": [".js", ".jsx", ".ts", ".tsx"] }],
+    "@typescript-eslint/no-unused-vars": "warn",
+    "import/order": "off",
+    "no-plusplus": "off",
+    "no-shadow": "off",
+    "@typescript-eslint/no-shadow": "error",
+    "operator-linebreak": "off",
+    "max-len": "off",
+    "indent": "off",
+    "arrow-body-style": "off",
+    "react/react-in-jsx-scope": "off",
+    "implicit-arrow-linebreak": "off",
+    "linebreak-style": "off",
+    "no-console": [
+      "warn",
+      {
+        "allow": ["warn", "error"]
+      }
+    ],
+    "@typescript-eslint/interface-name-prefix": "off",
+    "@typescript-eslint/no-explicit-any": "error",
+    "@typescript-eslint/explicit-function-return-type": "off",
+    "no-empty": [
+      2,
+      {
+        "allowEmptyCatch": true
+      }
+    ],
+    "semi": "off",
+    "sonarjs/no-duplicate-string": "off",
+    "sonarjs/no-small-switch": "off",
+    "sonarjs/cognitive-complexity": "off",
+    "object-curly-newline": "off",
+    "no-restricted-syntax": "off",
+    "prefer-destructuring": "off",
+    "comma-spacing": "off",
+    "react/jsx-curly-newline": "off",
+    "react/jsx-indent": "off",
+    "jsx-a11y/label-has-associated-control": "off",
+    "jsx-a11y/no-static-element-interactions": "off",
+    "jsx-a11y/no-noninteractive-element-interactions": "off",
+    "jsx-a11y/interactive-supports-focus": "off",
+    "jsx-a11y/click-events-have-key-events": "off",
+    "react/destructuring-assignment": "off",
+    "react/jsx-one-expression-per-line": "off",
+    "no-unused-expressions": "off",
+    "react/function-component-definition": "off",
+    "import/prefer-default-export": "off",
+    "consistent-return": ["error", { "treatUndefinedAsUnspecified": false }],
+    "react/require-default-props": "off",
+    "react/jsx-props-no-spreading": "off",
+    "react/jsx-wrap-multilines": [
+      "error",
+      {
+        "declaration": "parens",
+        "assignment": "parens",
+        "return": "parens",
+        "arrow": "parens",
+        "condition": "parens",
+        "logical": "parens",
+        "prop": "ignore" // Conflicts with prettier
+      }
+    ],
+    "function-paren-newline": "off",
+    "no-confusing-arrow": "off",
+    "brace-style": "off",
+    "react/no-unknown-property": ["error", { "ignore": ["css"] }],
+    "guard-for-in": "off",
+    "react/sort-comp": "off",
+    "react/static-property-placement": "off",
+    "react/no-unused-class-component-methods": "off",
+    "react/default-props-match-prop-types": "off",
+    "react/prop-types": "off",
+    "react/no-unused-state": "off",
+    "react/state-in-constructor": "off"
+  },
+  "overrides": [
+    {
+      "files": ["*.test.ts", "*.test.tsx"],
+      "rules": {
+        "testing-library/prefer-screen-queries": "error",
+        "no-only-tests/no-only-tests": "error",
+        "testing-library/no-unnecessary-act": "off",
+        "testing-library/no-node-access": "off",
+        "@typescript-eslint/no-non-null-assertion": "off",
+        "default-case": "off",
+        "no-await-in-loop": "off",
+        "consistent-return": "off"
+      }
+    },
+    {
+      "files": ["**/*.stories.*"],
+      "rules": {
+        "import/no-anonymous-default-export": "off"
+      }
+    }
+  ]
+}

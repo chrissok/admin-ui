@@ -1,0 +1,44 @@
+parameters:
+  name: condition
+  type: string
+
+stages:
+  - stage: test
+    displayName: Lint and test
+    condition: ${{ parameters.condition }}
+    jobs:
+    - job: test
+      displayName: Lint and test
+      pool:
+        vmImage: $(agent)
+      steps:
+        - task: npmAuthenticate@0
+          displayName: Authenticate to NPM registry
+          inputs:
+            workingFile: .npmrc
+
+        - script: mkdir -p $NPM_CACHE_PATH
+          displayName: Create npm cache dir if it doesn't exist
+
+        - task: Cache@2
+          displayName: Cache npm packages
+          inputs:
+            key: 'npm | "$(Agent.OS)" | package-lock.json'
+            restoreKeys: |
+              npm | "$(Agent.OS)"
+            path: $(NPM_CACHE_PATH)
+
+        - script: npm ci $NPM_CACHE_PATH --prefer-offline
+          displayName: Install dependencies
+
+        - script: npm run test:ts
+          displayName: "Validate TypeScript"
+
+        - script: npm run test:lint:js
+          displayName: "Run lint: JS"
+
+        - script: npm run test:lint:scss
+          displayName: "Run lint: SCSS"
+
+        - script: npm run test:unit
+          displayName: Run tests

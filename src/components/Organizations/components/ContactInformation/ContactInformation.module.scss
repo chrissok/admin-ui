@@ -1,0 +1,64 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--spacing-base);
+  min-width: 500px;
+  width: 40%;
+}
+
+.flex-wrapper {
+  display: flex;
+  justify-content: space-between;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--spacing-base);
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+
+  &-to-end {
+    align-self: flex-end;
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  margin-right: var(--spacing-base);
+}
+
+.input {
+  font-size: var(--font-size-h4);
+  width: 100%;
+}
+
+.item {
+  :global {
+    .ant-form-item-label {
+      font-size: var(--font-size-h4);
+      text-align: left;
+      width: 80px;
+    }
+
+    .ant-form-item-explain-error {
+      width: 200px;
+    }
+  }
+}
+
+.save {
+  margin-right: var(--spacing-small);
+  margin-top: var(--spacing-large);
+  place-self: end end;
+}
+
+.table-subtitle {
+  font-size: var(--font-size-h4);
+  margin-bottom: var(--spacing-base);
+}

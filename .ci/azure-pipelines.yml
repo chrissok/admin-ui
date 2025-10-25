@@ -1,0 +1,32 @@
+trigger:
+  branches:
+    include:
+      - main
+      - releases/*
+      - global-task/admin-portal
+
+pr:
+  branches:
+    include:
+      - '*'
+
+parameters:
+  - name: sandboxOverride
+    displayName: 'Deploy to env override:'
+    type: string
+    default: (if you want to deploy to a particular env, enter the name here)
+
+variables:
+  isMain: $[eq(variables['Build.SourceBranchName'], 'main')]
+  isRelease: $[contains(variables['Build.SourceBranch'], 'releases/')]
+  isGTbranch: $[contains(variables['Build.SourceBranch'], 'global-task/admin-portal')]
+  agent: ubuntu-latest
+  imageName: smartwyre-admin-portal
+  azureSubscription: 'Azure PAYG Subscription'
+  NPM_CACHE_PATH: $(System.DefaultWorkingDirectory)/.npm
+  NEXT_CACHE_PATH: $(System.DefaultWorkingDirectory)/.next/cache
+
+stages:
+  - template: entrypoint.yml
+    parameters:
+      sandboxOverride: ${{ parameters.sandboxOverride }}

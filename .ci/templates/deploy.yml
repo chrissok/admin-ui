@@ -1,0 +1,48 @@
+parameters:
+  - name: env
+    type: string
+  - name: devOpsEnv
+    type: string
+    default: ''
+
+stages:
+  - stage: ${{ parameters.env }}_deploy
+    dependsOn: ${{ parameters.env }}_build
+    displayName: Deploy to ${{ parameters.env }}
+    variables:
+      appName: ${{ format('app-sw-admin-{0}', parameters.env) }}
+    jobs:
+      - deployment: deploy
+        displayName: Deploy to ${{ parameters.env }}
+        pool:
+          vmImage: $(agent)
+        environment: ${{ coalesce(parameters.devOpsEnv, parameters.env) }}
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: AzureKeyVault@2
+                  displayName: Download secrets
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    keyVaultName: kv-sw-shared
+                    secretsFilter: AcrFullName
+
+                - task: AzureWebAppContainer@1
+                  displayName: Deploy container to App Service
+                  inputs:
+                    deployToSlotOrASE: true
+                    slotName: stage
+                    azureSubscription: $(azureSubscription)
+                    appName: $(appName)
+                    imageName: $(AcrFullName)/$(imageName):${{ parameters.env }}-$(Build.BuildId)
+
+                - task: AzureAppServiceManage@0
+                  displayName: Swap stage slot with prod slot
+                  inputs:
+                    azureSubscription: "$(azureSubscription)"
+                    webAppName: app-sw-admin-${{ parameters.env }}
+                    action: Swap Slots
+                    resourceGroupName: rg-${{ parameters.env }}
+                    swapWithProduction: true
+                    sourceSlot: stage

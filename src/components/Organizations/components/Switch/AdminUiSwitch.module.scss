@@ -1,0 +1,11 @@
+.switch {
+  :global {
+    .ant-switch-checked {
+      background-color: var(--color-primary);
+
+      &:hover {
+        background-color: var(--color-primary) !important;
+      }
+    }
+  }
+}

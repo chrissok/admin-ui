@@ -1,0 +1,25 @@
+{
+  "trailingComma": "all",
+  "tabWidth": 2,
+  "semi": true,
+  "printWidth": 100,
+  "singleQuote": true,
+  "importOrder": [
+    "<THIRD_PARTY_MODULES>",
+    "^__generated__/(.*)$",
+    "^__mock-data__/(.*)$",
+    "^api/(.*)$",
+    "^axios/(.*)$",
+    "^fragments/(.*)$",
+    "^utils/(.*)$",
+    "^hooks/(.*)$",
+    "^contexts/(.*)$",
+    "^pages/(.*)$",
+    "^routes/(.*)$",
+    "^(components|ui)/(.*)$",
+    "^deprecated/(.*)$",
+    ".scss$",
+    "^\\./(.*)$"
+  ],
+  "importOrderSeparation": true
+}

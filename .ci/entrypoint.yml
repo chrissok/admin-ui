@@ -1,0 +1,70 @@
+parameters:
+  - name: sandboxOverride
+    type: string
+    default: ""
+  - name: defaultDeploymentEnvs
+    type: object
+    default:
+      - name: dev
+        devOpsEnv: dev
+        # Temporarily disabled
+        # condition: |
+        #   and(
+        #     and(not(failed()), not(canceled())),
+        #     eq(variables['isMain'], true)
+        #   )
+        condition: false 
+      - name: staging
+        devOpsEnv: staging
+        # Temporarily disabled
+        # condition: |
+        #   and(
+        #     and(not(failed()), not(canceled())),
+        #     eq(false, true), eq(variables['isRelease'], true)
+        #   )
+        condition: false 
+      - name: prod
+        devOpsEnv: prod
+        # Temporarily disabled
+        # condition: |
+        #   and(
+        #     and(not(failed()), not(canceled())),
+        #     eq(false, true), eq(variables['isRelease'], true)
+        #   )
+        condition: false 
+      - name: sandbox2
+        devOpsEnv: sandbox
+        condition: |
+          and(
+            and(not(failed()), not(canceled())),
+            eq(variables['isGTbranch'], true)
+          )
+
+stages:
+  - template: templates/test.yml
+    parameters:
+      # Don't run lint/tests when on main or a release branch
+      condition: and(ne(variables['isMain'], true), ne(variables['isRelease'], true))
+
+  - ${{ if ne(parameters.sandboxOverride, '(if you want to deploy to a particular env, enter the name here)') }}:
+    - template: templates/build.yml
+      parameters:
+        env: ${{ parameters.sandboxOverride }}
+        condition: succeeded()
+
+    - template: templates/deploy.yml
+      parameters:
+        env: ${{ parameters.sandboxOverride }}
+        devOpsEnv: sandbox
+
+  - ${{ else }}:
+    - ${{ each env in parameters.defaultDeploymentEnvs }}:
+        - template: templates/build.yml
+          parameters:
+            env: ${{ env.name }}
+            condition: ${{ env.condition }}
+
+        - template: templates/deploy.yml
+          parameters:
+            env: ${{ env.name }}
+            devOpsEnv: ${{ env.devOpsEnv }}

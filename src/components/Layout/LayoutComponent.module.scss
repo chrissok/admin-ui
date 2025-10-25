@@ -1,0 +1,23 @@
+.mainBody {
+  overflow: hidden;
+}
+
+.layoutWrapper {
+  height: 100%;
+
+  :global {
+    .ant-layout-sider {
+      background-color: var(--color-body-background);
+    }
+  }
+}
+
+.side {
+  border-right: 1px solid rgba(0, 0, 0, 6%);
+}
+
+.mainContent {
+  background-color: var(--color-panel-background);
+  overflow-y: auto;
+  padding: var(--spacing-xlarge);
+}
